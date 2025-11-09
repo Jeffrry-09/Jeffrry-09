@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login Administrador — López & Co</title>
+  
+  <link rel="stylesheet" href="assets/styles.css">
+  
+  </head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-container">
+      
+      <form id="admin-login-form" novalidate>
+        <h2>Acceso administrador</h2>
+        
+        <div class="input-group">
+          <label for="admin-user">Usuario</label>
+          <input type="text" id="admin-user" name="user" required>
+        </div>
+        
+        <div class="input-group">
+          <label for="admin-pass">Contraseña</label>
+          <input type="password" id="admin-pass" name="pass" required>
+        </div>
+        
+        <button type="submit" class="primary">Entrar</button>
+        
+        <div id="login-error" class="error-message"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('admin-login-form');
+    const loginError = document.getElementById('login-error');
+
+    // Ocultamos el error al cargar la página
+    loginError.style.display = 'none';
+
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      
+      // Ocultamos errores previos al re-intentar
+      loginError.style.display = 'none';
+      
+      const fd = new FormData(loginForm);
+      const user = (fd.get('user') || '').trim();
+      const pass = (fd.get('pass') || '').trim();
+      
+      // Credenciales de ejemplo
+      if(user === 'admin' && pass === 'admin123') {
+        localStorage.setItem('adminSession', JSON.stringify({user: user, timestamp: Date.now()}));
+        window.location.href = 'admin-panel.html';
+      } else {
+        loginError.textContent = 'Usuario o contraseña incorrectos';
+        loginError.style.display = 'block'; // Mostramos el error
+      }
+    });
+  </script>
+</body>
+</html>

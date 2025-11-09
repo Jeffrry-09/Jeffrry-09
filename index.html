@@ -1,0 +1,232 @@
+  <!doctype html>
+  <html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Joyería López & Co — Catálogo</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/cart-elegant.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+      <h1 class="logo">
+    Joyería <span>López & Co</span>
+  </h1>
+
+        <nav class="main-nav">
+          <button id="nav-catalog" class="nav-btn active">Tienda</button>
+          <button id="nav-cart" class="nav-btn cart-button" aria-label="Ver carrito">
+            <!-- simple shopping cart icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 6H21L20 12H8L6 6Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 6L4 2H2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="19" r="1" fill="currentColor"/>
+              <circle cx="18" cy="19" r="1" fill="currentColor"/>
+            </svg>
+            <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
+            <span class="visually-hidden">Carrito</span>
+          </button>
+        <a href="#" id="go-admin" class="nav-btn">Iniciar Sesión</a>
+
+        </nav>
+      </div>
+    </header>
+      <!-- Hero Section -->
+<section id="hero" class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Descubre tu brillo</h1>
+    <p class="hero-subtitle">Elegancia, brillo y distinción en cada detalle.</p>
+    <div class="hero-buttons">
+      <a href="#catalog-section" class="btn-primary">Comprar ahora</a>
+      <a href="#catalog-section" class="btn-secondary">Explorar</a>
+    </div>
+  </div>
+</section>
+
+
+    <main class="container">
+      <!-- Catalog Section -->
+      <section id="catalog-section">
+        <div class="toolbar">
+          <input id="search-input" type="search" placeholder="Buscar productos..." aria-label="Buscar" />
+          <div class="filters">
+            <select id="category-filter" aria-label="Filtrar por categoría">
+              <option value="all">Todas las categorías</option>
+            </select>
+            <select id="label-filter" aria-label="Filtrar por etiqueta">
+              <option value="all">Todas las etiquetas</option>
+              <option value="Oferta">Oferta</option>
+              <option value="Nuevo">Nuevo</option>
+              <option value="Pocas Unidades">Pocas Unidades</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="products-grid" class="products-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Product Detail Section -->
+      <section id="product-detail-section" class="hidden">
+        <button id="back-to-catalog" class="link">← Volver al catálogo</button>
+        <div class="product-detail">
+          <div class="gallery" id="detail-gallery"></div>
+          <div class="detail-info">
+            <h2 id="detail-name"></h2>
+            <p id="detail-desc" class="muted"></p>
+            <p class="price" id="detail-price"></p>
+            <p id="detail-stock" class="stock"></p>
+            <div class="actions">
+              <label>Cantidad <input id="detail-qty" type="number" min="1" value="1" /></label>
+              <button id="add-to-cart-btn" class="primary">Añadir al carrito</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cart Section -->
+    <!-- 🛒 Carrito -->
+ <section id="cart-section" class="hidden">
+  <h2>Carrito</h2>
+  <!-- Aquí se insertarán los productos del carrito dinámicamente -->
+  <div id="cart-list"></div>
+
+  <!-- Resumen del carrito -->
+  <div class="cart-summary">
+    <div>Subtotal: <strong id="cart-subtotal">$0</strong></div>
+    <div>Total estimado: <strong id="cart-total">$0</strong></div>
+    <button id="checkout-btn" class="primary" disabled>
+      Continuar con la Compra
+    </button>
+  </div>
+</section>
+
+<!-- Carrito flotante tipo glass luxury -->
+<div id="cart-float" class="hidden">
+  <button class="close-cart">✕</button>
+  <h2>Tu carrito</h2>
+  <div id="cart-float-list"></div>
+  <div class="cart-summary">
+    <div>Subtotal: <strong id="cart-float-subtotal">$0</strong></div>
+    <button id="checkout-float-btn" class="primary" disabled>Continuar Compra</button>
+  </div>
+</div>
+
+
+      <!-- Checkout Section -->
+      <section id="checkout-section" class="hidden">
+        <h2>Checkout</h2>
+        <form id="checkout-form">
+          <div class="step">
+            <h3>Paso 1 — Datos del cliente</h3>
+            <label>Nombre completo <input name="name" required></label>
+            <label>Teléfono <input name="phone" required></label>
+            <label>Dirección <input name="address" required></label>
+            <label>Ciudad <input name="city" required></label>
+          </div>
+          <div class="step">
+            <h3>Paso 2 — Selección de pago</h3>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Bancolombia" checked>
+                <div class="option-card">
+                  <!-- Bancolombia logo (simplified) -->
+                  <img src="assets/logos/bancolombia.png" alt="Bancolombia" class="pay-logo">
+                  <span class="pay-name">Transferencia Bancolombia</span>
+                </div>
+              </label>
+
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Nequi">
+                <div class="option-card">
+                  <!-- Nequi logo (simplified) -->
+                  <img src="assets/logos/nequi.jpg" alt="Nequi" class="pay-logo">
+                  <span class="pay-name">Nequi</span>
+                </div>
+              </label>
+
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Contra-entrega">
+                <div class="option-card">
+                  <!-- Contra entrega icon (simplified) -->
+                  <img src="assets/logos/contra-entrega.jpg" alt="Pago contra entrega" class="pay-logo">
+                  <span class="pay-name">Pago contra-entrega</span>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="actions checkout-actions">
+            <button type="submit" class="primary confirm-order">Confirmar Pedido</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Confirmation Section -->
+      <section id="confirmation-section" class="hidden">
+        <h2>¡Pedido recibo con éxito!</h2>
+        <div id="order-summary"></div>
+        <div class="payment-instructions" id="payment-instructions"></div>
+        <button id="back-to-home" class="primary">Volver a la tienda</button>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container"> 
+        <p>© <span id="year"></span> Joyería López & Co — Diseño prototipo</p>
+      </div>
+    </footer>
+  <!-- Notificación flotante -->
+  <div id="toast" class="toast hidden"></div>
+
+    <script src="assets/app.js"></script>
+    <script>
+  document.getElementById("go-admin").addEventListener("click", () => {
+    // Siempre redirige al login antes de acceder a la gestión de productos
+    localStorage.removeItem("adminLogged"); // Limpia cualquier sesión anterior
+    window.location.href = "admin.html";
+  });
+
+  </script>
+
+  <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+  </html>
